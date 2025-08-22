@@ -1,0 +1,8 @@
+/var/log/mychain/*.log {
+    daily
+    rotate 7
+    compress
+    missingok
+    notifempty
+    copytruncate
+}
