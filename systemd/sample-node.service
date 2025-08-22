@@ -1,0 +1,15 @@
+[Unit]
+Description=My Testnet Node
+After=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/opt/mychain
+ExecStart=/opt/mychain/mychaind start --home /opt/mychain/.mychain
+Restart=always
+RestartSec=5
+LimitNOFILE=65535
+Environment="DAEMON_HOME=/opt/mychain/.mychain"
+
+[Install]
+WantedBy=multi-user.target
